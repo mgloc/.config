@@ -9,5 +9,6 @@
 !kitty/**
 !.ripgreprc
 !starship.toml
+!claude/**
 # others
 !windows/**
