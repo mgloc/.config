@@ -19,6 +19,7 @@ local langs = {
   "javascript",
   "typescript",
   "jinja",
+  "just",
   "ruby",
   "yaml",
   "gdscript",
