@@ -1,8 +1,8 @@
 vim.pack.add({
   -- { src = "https://github.com/supermaven-inc/supermaven-nvim" },
   -- { src = "https://github.com/github/copilot.vim" },
-  { src = "https://github.com/ThePrimeagen/99" },
 })
+
 
 -- Supermaven Setup
 
@@ -33,22 +33,12 @@ vim.pack.add({
 --
 -- vim.g.copilot_node_command = "mise x node@latest -- node"
 
--- 99 Setup
+-- 96 Setup
 
-local _99 = require("99")
-local cwd = vim.uv.cwd()
-local basename = vim.fs.basename(cwd)
-
-_99.setup({
-  provider = _99.Providers.ClaudeCodeProvider,
-  logger = {
-    level = _99.DEBUG,
-    path = "/tmp/" .. basename .. ".99.debug",
-    print_on_error = true,
-  },
-  tmp_dir = "./tmp",
-})
-
-vim.keymap.set("v", "<leader>aiv", function()
-  _99.visual({})
-end)
+local path_96 = vim.fn.expand("~/code/96")
+if vim.uv.fs_stat(path_96) then
+  vim.opt.rtp:prepend(path_96)
+  require("96").setup({
+    keymap = "<leader>ia",
+  })
+end
