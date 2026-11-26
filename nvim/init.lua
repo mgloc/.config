@@ -9,6 +9,7 @@ vim.pack.add({
 require("lsp")
 require("formatters")
 require("files")
+require("gh_issues").setup()
 
 require("godot")
 
