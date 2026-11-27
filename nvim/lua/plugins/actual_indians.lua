@@ -39,6 +39,7 @@ local path_96 = vim.fn.expand("~/code/96")
 if vim.uv.fs_stat(path_96) then
   vim.opt.rtp:prepend(path_96)
   require("96").setup({
-    keymap = "<leader>ia",
+    keymap = "<leader>x",
+    panel = { keymap = "<leader>X" },
   })
 end
