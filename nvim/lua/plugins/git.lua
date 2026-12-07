@@ -5,26 +5,7 @@ vim.pack.add({
   { src = "https://github.com/sindrets/diffview.nvim" },
 })
 
--- Git helper
-
--- find default branch
-local function default_branch()
-  for _, b in ipairs({ "master", "main" }) do
-    vim.fn.system({ "git", "rev-parse", "--verify", "--quiet", b })
-    if vim.v.shell_error == 0 then
-      return b
-    end
-  end
-  return "master"
-end
-
--- list all branches
-local function branches()
-  local out = vim.fn.systemlist({ "git", "branch", "--all", "--format=%(refname:short)" })
-  return vim.tbl_filter(function(b)
-    return b ~= "origin" and not b:match("/HEAD$")
-  end, out)
-end
+local git = require("helpers.git")
 
 -- LazyGit
 vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>")
@@ -74,16 +55,9 @@ local function branch_commits(base)
 end
 
 local function pick_base(action)
-  local default = default_branch()
-  local items = { default }
-  for _, b in ipairs(branches()) do
-    if b ~= default then
-      table.insert(items, b)
-    end
-  end
   require("mini.pick").start({
     source = {
-      items = items,
+      items = git.branches_default_first(),
       name = "Diff HEAD against",
       choose = function(item)
         vim.schedule(function()
@@ -106,7 +80,7 @@ vim.api.nvim_create_user_command("DiffBranch", function(opts)
   else
     pick_base(diff_branch)
   end
-end, { nargs = "?", complete = branches })
+end, { nargs = "?", complete = git.branches })
 
 vim.keymap.set("n", "<leader>ld", "<cmd>DiffviewOpen<cr>", { desc = "[D]iffview open" })
 vim.keymap.set("n", "<leader>lh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Diffview file [H]istory" })
