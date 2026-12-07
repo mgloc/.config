@@ -30,4 +30,31 @@ function M.branches_default_first()
   return items
 end
 
+function M.diff_lines(toplevel, args)
+  local out = vim.fn.systemlist(vim.list_extend({ "git", "-C", toplevel }, args))
+  local items, path, oldpath, old, new = {}, nil, nil, 0, 0
+  for _, l in ipairs(out) do
+    local a, b = l:match("^%-%-%- a/(.*)"), l:match("^%+%+%+ b/(.*)")
+    local o, n = l:match("^@@ %-(%d+)[,%d]* %+(%d+)")
+    if a then
+      oldpath = a
+    elseif b then
+      path = b
+    elseif l == "+++ /dev/null" then
+      path = oldpath
+    elseif l:match("^%-%-%- ") then
+      oldpath = nil
+    elseif o then
+      old, new = tonumber(o), tonumber(n)
+    elseif path and l:sub(1, 1) == "+" then
+      table.insert(items, { text = path .. ":" .. new .. ": " .. l, path = path, lnum = new, side = "b" })
+      new = new + 1
+    elseif path and l:sub(1, 1) == "-" then
+      table.insert(items, { text = path .. ":" .. old .. ": " .. l, path = path, lnum = old, side = "a" })
+      old = old + 1
+    end
+  end
+  return items
+end
+
 return M
