@@ -68,6 +68,7 @@ vim.lsp.enable({
   "gopls",
   "gdscript",
   "ts_ls",
+  "tsc",
   "vue_ls",
   "clangd",
   "svelte",
