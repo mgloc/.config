@@ -52,8 +52,11 @@ local diffview_keys = {
   { "n", "<C-S-j>",    dv.select_next_commit,    { desc = "Next commit" } },
   { "n", "<C-S-k>",    dv.select_prev_commit,    { desc = "Previous commit" } },
 }
+vim.opt.fillchars:append({ diff = "╱" })
+vim.opt.diffopt:append({ "algorithm:histogram", "indent-heuristic", "inline:char" })
 require("diffview").setup({
   use_icons = false,
+  enhanced_diff_hl = true,
   keymaps = {
     view = diffview_keys,
     file_panel = diffview_keys,
