@@ -57,6 +57,38 @@ vim.o.pumheight = 9
 -- SQL quick fix https://github.com/neovim/neovim/issues/14433
 vim.g.omni_sql_default_compl_type = "syntax"
 
+local function native_ts(root)
+  local pkg = vim.fs.joinpath(root, "node_modules/typescript/package.json")
+  local ok, major = pcall(function()
+    return vim.version.parse(vim.json.decode(table.concat(vim.fn.readfile(pkg), "\n")).version).major
+  end)
+  return ok and major >= 7
+end
+
+local ts_ls_root_dir = vim.lsp.config.ts_ls.root_dir
+local tsc = vim.lsp.config.tsc
+
+vim.lsp.config("ts_ls", {
+  root_dir = function(bufnr, on_dir)
+    ts_ls_root_dir(bufnr, function(root)
+      if not native_ts(root) then
+        on_dir(root)
+      end
+    end)
+  end,
+})
+
+vim.lsp.config("tsc", {
+  cmd = tsc.cmd,
+  root_dir = function(bufnr, on_dir)
+    ts_ls_root_dir(bufnr, function(root)
+      if native_ts(root) then
+        tsc.root_dir(bufnr, on_dir)
+      end
+    end)
+  end,
+})
+
 -- Servers
 vim.lsp.enable({
   "bashls",
