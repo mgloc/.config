@@ -1,0 +1,6 @@
+# Homebrew keg-only deps are not on the default search paths; postgres builds
+# from source and its configure fails without these.
+[env]
+PKG_CONFIG_PATH = "/opt/homebrew/opt/icu4c@78/lib/pkgconfig:/opt/homebrew/opt/openssl@3/lib/pkgconfig:/opt/homebrew/opt/readline/lib/pkgconfig:/opt/homebrew/opt/zlib/lib/pkgconfig"
+LDFLAGS = "-L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/readline/lib -L/opt/homebrew/opt/zlib/lib -L/opt/homebrew/opt/icu4c@78/lib"
+CPPFLAGS = "-I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/readline/include -I/opt/homebrew/opt/zlib/include -I/opt/homebrew/opt/icu4c@78/include"

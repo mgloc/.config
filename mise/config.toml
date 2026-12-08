@@ -1,0 +1,11 @@
+[tools]
+agy = "latest"
+claude = "latest"
+node = "25.6.0"
+postgres = "18.6"
+ruby = "4.0.1"
+
+[settings]
+
+[settings.ruby]
+compile = false
