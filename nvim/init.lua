@@ -1,4 +1,5 @@
 require("options")
+require("tabline")
 require("keymaps")
 
 vim.pack.add({
