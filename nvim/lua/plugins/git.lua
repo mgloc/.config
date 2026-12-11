@@ -118,6 +118,7 @@ local diffview_keys = {
   { "n", "<leader>sf", diff_picker("files"), { desc = "Search files in diff" } },
   { "n", "<leader>sg", diff_picker("grep"), { desc = "Grep changed lines in diff" } },
   { "n", "<leader>lq", "<cmd>DiffviewClose<cr>", { desc = "Diffview close" } },
+  { "n", "<leader>lr", "<cmd>DiffviewRefresh<cr>", { desc = "Diffview refresh" } },
   { "n", "<C-j>",      dv.select_next_entry,     { desc = "Next file" } },
   { "n", "<C-k>",      dv.select_prev_entry,     { desc = "Previous file" } },
   { "n", "<C-S-j>",    dv.select_next_commit,    { desc = "Next commit" } },
