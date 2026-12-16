@@ -164,6 +164,20 @@ local function picker(action)
   end
 end
 
+local function pick_commit()
+  require("mini.pick").start({
+    source = {
+      items = git.commits(),
+      name = "Diff from commit",
+      choose = function(item)
+        vim.schedule(function()
+          diff_branch(item.hash)
+        end)
+      end,
+    },
+  })
+end
+
 vim.api.nvim_create_user_command("DiffBranch", function(opts)
   if opts.args ~= "" then
     diff_branch(opts.args)
@@ -175,5 +189,6 @@ end, { nargs = "?", complete = git.branches })
 vim.keymap.set("n", "<leader>ld", "<cmd>DiffviewOpen<cr>", { desc = "[D]iffview open" })
 vim.keymap.set("n", "<leader>lh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Diffview file [H]istory" })
 vim.keymap.set("n", "<leader>lH", "<cmd>DiffviewFileHistory<cr>", { desc = "Diffview repo [H]istory" })
+vim.keymap.set("n", "<leader>lc", pick_commit, { desc = "Diff from picked [C]ommit" })
 vim.keymap.set("n", "<leader>lm", picker(diff_branch), { desc = "Diff vs picked base branch" })
 vim.keymap.set("n", "<leader>lM", picker(branch_commits), { desc = "Commits vs picked base branch" })

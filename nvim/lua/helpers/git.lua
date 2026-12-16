@@ -30,6 +30,16 @@ function M.branches_default_first()
   return items
 end
 
+function M.commits()
+  local out = vim.fn.systemlist({ "git", "log", "--format=%h %ad %s (%an)", "--date=short" })
+  if vim.v.shell_error ~= 0 then
+    return {}
+  end
+  return vim.tbl_map(function(l)
+    return { text = l, hash = l:match("^(%S+)") }
+  end, out)
+end
+
 function M.diff_lines(toplevel, args)
   local out = vim.fn.systemlist(vim.list_extend({ "git", "-C", toplevel }, args))
   local items, path, oldpath, old, new = {}, nil, nil, 0, 0
