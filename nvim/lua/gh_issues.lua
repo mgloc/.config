@@ -143,8 +143,7 @@ function M.sync(opts)
 
   local dir = cache_dir(nwo)
   local state = read_json(dir .. "/state.json") or {}
-  local full = opts.full or not state.last_sync or not state.last_full
-    or os.time() - state.last_full > full_sync_interval_s
+  local full = opts.full or not state.last_sync or not state.last_full or os.time() - state.last_full > full_sync_interval_s
   local started_at = os.date("!%Y-%m-%dT%H:%M:%SZ")
   local endpoint = string.format("repos/%s/issues?per_page=100&state=%s", nwo, full and "open" or "all")
   if not full then
@@ -186,24 +185,20 @@ function M.enable()
     notify("not inside a git repository", vim.log.levels.ERROR)
     return
   end
-  vim.system(
-    { "gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner" },
-    { cwd = root, text = true },
-    function(res)
-      vim.schedule(function()
-        if res.code ~= 0 then
-          notify("gh repo view failed: " .. vim.trim(res.stderr or ""), vim.log.levels.ERROR)
-          return
-        end
-        local all = repos()
-        all[root] = vim.trim(res.stdout)
-        write_json(repos_file, all)
-        notify("enabled for " .. all[root])
-        M.sync({ root = root, full = true })
-        M.start_timer()
-      end)
-    end
-  )
+  vim.system({ "gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner" }, { cwd = root, text = true }, function(res)
+    vim.schedule(function()
+      if res.code ~= 0 then
+        notify("gh repo view failed: " .. vim.trim(res.stderr or ""), vim.log.levels.ERROR)
+        return
+      end
+      local all = repos()
+      all[root] = vim.trim(res.stdout)
+      write_json(repos_file, all)
+      notify("enabled for " .. all[root])
+      M.sync({ root = root, full = true })
+      M.start_timer()
+    end)
+  end)
 end
 
 function M.disable()

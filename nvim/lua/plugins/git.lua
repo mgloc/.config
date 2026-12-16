@@ -118,10 +118,10 @@ local diffview_keys = {
   { "n", "<leader>sf", diff_picker("files"), { desc = "Search files in diff" } },
   { "n", "<leader>sg", diff_picker("grep"), { desc = "Grep changed lines in diff" } },
   { "n", "<leader>lq", "<cmd>DiffviewClose<cr>", { desc = "Diffview close" } },
-  { "n", "<C-j>",      dv.select_next_entry,     { desc = "Next file" } },
-  { "n", "<C-k>",      dv.select_prev_entry,     { desc = "Previous file" } },
-  { "n", "<C-S-j>",    dv.select_next_commit,    { desc = "Next commit" } },
-  { "n", "<C-S-k>",    dv.select_prev_commit,    { desc = "Previous commit" } },
+  { "n", "<C-j>", dv.select_next_entry, { desc = "Next file" } },
+  { "n", "<C-k>", dv.select_prev_entry, { desc = "Previous file" } },
+  { "n", "<C-S-j>", dv.select_next_commit, { desc = "Next commit" } },
+  { "n", "<C-S-k>", dv.select_prev_commit, { desc = "Previous commit" } },
 }
 vim.opt.fillchars:append({ diff = "╱" })
 vim.opt.diffopt:append({ "algorithm:histogram", "indent-heuristic", "inline:char" })
@@ -134,7 +134,6 @@ require("diffview").setup({
     file_history_panel = diffview_keys,
   },
 })
-
 
 local function diff_branch(base)
   vim.cmd("DiffviewOpen " .. base .. "...HEAD")
