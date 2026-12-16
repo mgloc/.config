@@ -55,7 +55,7 @@ function M.diff_lines(toplevel, args)
     elseif l:match("^%-%-%- ") then
       oldpath = nil
     elseif o then
-      old, new = tonumber(o), tonumber(n)
+      old, new = tonumber(o) or 0, tonumber(n) or 0
     elseif path and l:sub(1, 1) == "+" then
       table.insert(items, { text = path .. ":" .. new .. ": " .. l, path = path, lnum = new, side = "b" })
       new = new + 1
