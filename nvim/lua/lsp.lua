@@ -29,9 +29,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- clangd: switch between header and source file
     if client.name == "clangd" then
       vim.keymap.set("n", "<leader>ch", function()
-        vim.lsp.buf_request(0, "textDocument/switchSourceHeader", { uri = vim.uri_from_bufnr(0) }, function(_, result)
+        vim.lsp.buf_request(0, "textDocument/switchSourceHeader", { uri = vim.uri.from_buf(0) }, function(_, result)
           if result then
-            vim.cmd("edit " .. vim.uri_to_fname(result))
+            vim.cmd("edit " .. vim.uri.to_fname(result))
           else
             vim.notify("No matching header/source found", vim.log.levels.WARN)
           end
