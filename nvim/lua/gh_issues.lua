@@ -21,6 +21,10 @@ local function notify(msg, level)
   end)
 end
 
+local function is_connection_error(stderr)
+  return stderr:find("error connecting to ", 1, true) ~= nil or stderr:find('%u%l+ "https?://[^"]+": ') ~= nil
+end
+
 local function read_json(path)
   local f = io.open(path, "r")
   if not f then
@@ -164,7 +168,10 @@ function M.sync(opts)
         end)
       end
       if res.code ~= 0 then
-        notify("sync failed: " .. vim.trim(res.stderr or ""), vim.log.levels.ERROR)
+        local stderr = vim.trim(res.stderr or "")
+        if not is_connection_error(stderr) then
+          notify("sync failed: " .. stderr, vim.log.levels.ERROR)
+        end
         return
       end
       local issues = {}
